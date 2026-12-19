@@ -1,0 +1,25 @@
+# Pastas locais do Terraform (binários de provider e cache de módulos)
+**/.terraform/*
+
+# Arquivos de estado (contêm IPs, IDs e segredos em texto puro)
+*.tfstate
+*.tfstate.*
+
+# Logs de crash
+crash.log
+crash.*.log
+
+# Arquivos de variáveis com dados sensíveis (subscription_id e senhas)
+*.tfvars
+*.tfvars.json
+
+# Arquivos de sobrescrita e configuração local
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Planos salvos localmente
+*.tfplan
