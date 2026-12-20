@@ -34,6 +34,17 @@ resource "azurerm_network_security_group" "nsg-main" {
     source_port_range          = "*"
     destination_port_range     = "80"
   }
+  security_rule {
+    name                       = "Allow_SSH"
+    priority                   = 120
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_address_prefix      = var.allowed_ip
+    destination_address_prefix = "*"
+    source_port_range          = "*"
+    destination_port_range     = "22"
+  }
   tags = local.common_tags
 }
 
