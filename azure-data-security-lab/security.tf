@@ -26,6 +26,12 @@ resource "azurerm_key_vault" "main" {
       "Purge"
     ]
   }
+  network_acls {
+    bypass                     = "AzureServices"
+    default_action             = "Deny"
+    ip_rules                   = ["${var.allowed_ip}/32"]
+    virtual_network_subnet_ids = [azurerm_subnet.app.id]
+  }
 }
 
 resource "random_password" "db_admin" {

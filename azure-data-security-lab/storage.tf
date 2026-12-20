@@ -7,6 +7,13 @@ resource "azurerm_storage_account" "main" {
   min_tls_version                 = "TLS1_2"
   allow_nested_items_to_be_public = false
   tags                            = local.common_tags
+
+  network_rules {
+    default_action             = "Deny"
+    bypass                     = ["AzureServices"]
+    ip_rules                   = [var.allowed_ip]
+    virtual_network_subnet_ids = [azurerm_subnet.app.id]
+  }
 }
 
 resource "azurerm_storage_container" "data" {
