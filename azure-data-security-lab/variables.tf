@@ -15,3 +15,8 @@ variable "environment" {
   default     = "dev"
   description = "Ambiente de infraestrutura (dev, hml, prod)"
 }
+
+variable "allowed_ip" {
+  type        = string
+  description = "IP público liberado nos firewalls do Key Vault e da Storage Account"
+}
