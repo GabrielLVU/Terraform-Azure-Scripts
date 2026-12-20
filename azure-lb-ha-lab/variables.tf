@@ -27,3 +27,8 @@ variable "admin_password" {
   description = "Senha administrativa das VMs"
   sensitive   = true
 }
+
+variable "allowed_ip" {
+  type        = string
+  description = "IP público liberado para acesso SSH no NSG"
+}

@@ -34,4 +34,21 @@ resource "azurerm_lb_rule" "lb-rule-main" {
   backend_port                   = 80
   frontend_ip_configuration_name = "PublicIpAddress"
   backend_address_pool_ids       = [azurerm_lb_backend_address_pool.bepool-main.id]
+  load_distribution              = "SourceIP"
+}
+
+resource "azurerm_lb_nat_rule" "ssh_vm0" {
+  name                           = "nat-ssh-vm0-${local.prefix}"
+  resource_group_name            = azurerm_resource_group.main.name
+  loadbalancer_id                = azurerm_lb.lb-main.id
+  protocol                       = "Tcp"
+  frontend_port                  = 50000
+  backend_port                   = 22
+  frontend_ip_configuration_name = "PublicIpAddress"
+}
+
+resource "azurerm_network_interface_nat_rule_association" "ssh_vm0_assoc" {
+  network_interface_id  = azurerm_network_interface.nic-main[0].id
+  ip_configuration_name = "internal"
+  nat_rule_id           = azurerm_lb_nat_rule.ssh_vm0.id
 }
